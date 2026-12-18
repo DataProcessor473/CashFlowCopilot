@@ -1,4 +1,0 @@
-﻿transaction_date,transaction_reference,description,payer_name,amount,currency,direction
-2026-12-18,REF-CSV-1,Settlement,Acme,40000.00,INR,in
-2026-12-18,REF-CSV-2,Settlement,Beta,25000.50,INR,in
-2026-12-18,REF-CSV-3,Refund,Acme,100.00,INR,out

@@ -34,3 +34,8 @@ Thumbs.db
 # Test artifacts
 test_*.db
 test_*.db-journal
+
+# Backup and temp files
+*.backup
+*.bak
+*.orig
