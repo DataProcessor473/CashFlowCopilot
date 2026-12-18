@@ -1,0 +1,36 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Local config & secrets
+.env
+*.env.local
+
+# Database files (never commit live data)
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+
+# Uploaded documents (runtime data, user-provided)
+data/uploads/*
+!data/uploads/.gitkeep
+
+# Node / frontend (when you create it later)
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Test artifacts
+test_*.db
+test_*.db-journal

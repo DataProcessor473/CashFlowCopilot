@@ -1,0 +1,28 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual envs (if you create one)
+.venv/
+venv/
+
+# Local config & secrets
+.env
+
+# SQLite database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploaded documents (runtime data)
+../data/uploads/*
+!../data/uploads/.gitkeep
+
+# OS junk
+.DS_Store
+Thumbs.db
