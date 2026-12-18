@@ -39,3 +39,7 @@ test_*.db-journal
 *.backup
 *.bak
 *.orig
+
+# DB backups
+data/*.backup*
+data/*.bak
