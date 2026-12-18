@@ -36,6 +36,10 @@ class Settings(BaseSettings):
     # --- Uploads ---
     upload_dir: str = "../data/uploads"
 
+    # --- Document upload limits ---
+    max_document_size_bytes: int = 10 * 1024 * 1024  # 10 MB
+    max_original_filename_length: int = 255
+
     # --- CSV import ---
     max_csv_size_bytes: int = 1_048_576  # 1 MB
     unmatched_payment_threshold_days: int = 7  # used in Sub-step 3.5
