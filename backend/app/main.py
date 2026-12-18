@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 
 from app.api.routes import (
     customers,
+    dashboard,
     exceptions,
     health,
     invoices,
@@ -61,4 +62,5 @@ app.include_router(customers.router)
 app.include_router(payments.router)
 app.include_router(reconciliation.router)
 app.include_router(exceptions.router)
-# Phase 4+: documents/OCR. Phase 5: dashboard. Phase 6: assistant, action-drafts.
+app.include_router(dashboard.router)
+# Phase 4+: documents/OCR. Phase 6: assistant, action-drafts.
