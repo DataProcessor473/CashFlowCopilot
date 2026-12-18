@@ -7,7 +7,14 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api.routes import customers, health, invoices, payments, reconciliation
+from app.api.routes import (
+    customers,
+    exceptions,
+    health,
+    invoices,
+    payments,
+    reconciliation,
+)
 from app.core.config import settings
 from app.core.database import init_db
 
@@ -53,5 +60,5 @@ app.include_router(invoices.router)
 app.include_router(customers.router)
 app.include_router(payments.router)
 app.include_router(reconciliation.router)
-# Phase 3.4+: confirm/reject allocations. Phase 3.5: exceptions.
+app.include_router(exceptions.router)
 # Phase 4+: documents/OCR. Phase 5: dashboard. Phase 6: assistant, action-drafts.

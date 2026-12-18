@@ -2,6 +2,7 @@
 from app.services import (
     audit_service,
     calculation_service,
+    exception_service,
     invoice_service,
     payment_service,
     reconciliation_service,
@@ -10,6 +11,7 @@ from app.services import (
 __all__ = [
     "audit_service",
     "calculation_service",
+    "exception_service",
     "invoice_service",
     "payment_service",
     "reconciliation_service",
