@@ -2,13 +2,11 @@
 
 Tesseract-based extraction with graceful degradation. Never raises.
 
-Standardized extraction statuses:
-  - pending          : not yet attempted (only in DocumentResponse schema default)
-  - unavailable      : Tesseract not installed / not configured
-  - unavailable_pdf  : PDF OCR is not supported in v1
-  - extracted        : text was successfully extracted
-  - failed           : OCR attempted but raised an error
+Supported languages:
+  - eng, mar, hin
+  - eng+mar, eng+hin, eng+mar+hin
 """
+
 from __future__ import annotations
 
 import shutil
@@ -23,6 +21,15 @@ EXTRACTION_STATUSES = (
     "unavailable_pdf",
     "extracted",
     "failed",
+)
+
+SUPPORTED_OCR_LANGUAGES = (
+    "eng",
+    "mar",
+    "hin",
+    "eng+mar",
+    "eng+hin",
+    "eng+mar+hin",
 )
 
 
@@ -49,23 +56,29 @@ def _failed(reason: str) -> dict[str, Any]:
     return {"status": "failed", "reason": reason, "engine": None}
 
 
-def extract_text(file_path: Path, extension: str) -> dict[str, Any]:
-    """Attempt OCR extraction. Never raises.
+def extract_text(
+    file_path: Path,
+    extension: str,
+    language: str | None = None,
+) -> dict[str, Any]:
+    """Attempt OCR extraction using the requested language. Never raises.
 
-    Returns a dict with at minimum:
-      - status: one of EXTRACTION_STATUSES
-      - engine: "tesseract" | None
-
-    When status == "extracted", also includes:
-      - raw_text: str
+    Existing two-argument calls remain supported.
     """
-    # PDFs — no pdf2image/poppler dependency in v1
-    if extension == ".pdf":
-        return _unavailable_pdf()
+    selected_language = language or settings.tesseract_lang
 
-    # Images — check Tesseract
+    if selected_language not in SUPPORTED_OCR_LANGUAGES:
+        return _failed("Unsupported OCR language")
+
+    if extension == ".pdf":
+        result = _unavailable_pdf()
+        result["language"] = selected_language
+        return result
+
     if not is_tesseract_available():
-        return _unavailable("Tesseract is not installed or not configured")
+        result = _unavailable("Tesseract is not installed or not configured")
+        result["language"] = selected_language
+        return result
 
     try:
         import pytesseract
@@ -75,12 +88,18 @@ def extract_text(file_path: Path, extension: str) -> dict[str, Any]:
             pytesseract.pytesseract.tesseract_cmd = settings.tesseract_cmd
 
         with Image.open(file_path) as img:
-            text = pytesseract.image_to_string(img)
+            text = pytesseract.image_to_string(
+                img,
+                lang=selected_language,
+            )
 
         return {
             "status": "extracted",
             "raw_text": text,
             "engine": "tesseract",
+            "language": selected_language,
         }
-    except Exception as exc:  # never raise from OCR
-        return _failed(f"OCR failed: {type(exc).__name__}")
+    except Exception as exc:
+        result = _failed(f"OCR failed: {type(exc).__name__}")
+        result["language"] = selected_language
+        return result

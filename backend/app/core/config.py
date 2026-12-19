@@ -54,6 +54,7 @@ class Settings(BaseSettings):
 
     # --- Tesseract (optional OCR) ---
     tesseract_cmd: str = ""
+    tesseract_lang: str = "eng"
 
     # --- Business rules ---
     required_document_types: str = "invoice,delivery_receipt"

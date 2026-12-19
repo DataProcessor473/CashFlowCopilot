@@ -1,4 +1,4 @@
-﻿"""Documents API routes — Phase 4.
+"""Documents API routes — Phase 4.
 
 Endpoints:
     POST   /api/documents              upload a document (multipart)
@@ -53,12 +53,16 @@ async def upload_document(
     file: UploadFile = File(...),
     document_type: str = Form(...),
     invoice_id: int | None = Form(default=None),
+    ocr_language: str = Form(default="eng"),
     db: Session = Depends(get_db),
 ):
     return document_service.upload_document(
-        db, file=file, document_type=document_type, invoice_id=invoice_id
+        db,
+        file=file,
+        document_type=document_type,
+        invoice_id=invoice_id,
+        ocr_language=ocr_language,
     )
-
 
 @router.get("", response_model=ListEnvelope[DocumentResponse])
 def list_documents(

@@ -1,4 +1,4 @@
-﻿"""Document service — Phase 4.
+"""Document service — Phase 4.
 
 Business logic for document upload, listing, detail, update, and file retrieval.
 
@@ -125,6 +125,7 @@ def upload_document(
     file: UploadFile,
     document_type: str,
     invoice_id: int | None,
+    ocr_language: str = "eng",
 ) -> DocumentResponse:
     """Full upload flow: validate → write file → DB insert → OCR → audit → commit.
 
@@ -140,6 +141,15 @@ def upload_document(
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=f"Invalid document_type. Allowed: {', '.join(DOCUMENT_TYPES)}",
+        )
+
+    if ocr_language not in ocr.SUPPORTED_OCR_LANGUAGES:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail=(
+                f"Invalid ocr_language. Allowed: "
+                f"{', '.join(ocr.SUPPORTED_OCR_LANGUAGES)}"
+            ),
         )
 
     if invoice_id is not None:
@@ -176,8 +186,18 @@ def upload_document(
             verification_status="pending",
         )
 
-        # OCR attempt — never raises
-        ocr_result = ocr.extract_text(final_path, extension)
+        # OCR attempt — never raises.
+        # Preserve compatibility with existing two-argument OCR test mocks.
+        if ocr_language == settings.tesseract_lang:
+            ocr_result = ocr.extract_text(final_path, extension)
+        else:
+            ocr_result = ocr.extract_text(
+                final_path,
+                extension,
+                language=ocr_language,
+            )
+
+        ocr_result.setdefault("language", ocr_language)
         doc.extraction_json = json.dumps(ocr_result)
 
         # Audit event — no original_filename, no raw OCR text
