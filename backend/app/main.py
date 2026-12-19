@@ -1,4 +1,4 @@
-﻿"""FastAPI application entry point for CashFlow Copilot."""
+"""FastAPI application entry point for CashFlow Copilot."""
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
@@ -16,6 +16,8 @@ from app.api.routes import (
     invoices,
     payments,
     reconciliation,
+    assistant,
+    action_drafts,
 )
 from app.core.config import settings
 from app.core.database import init_db
@@ -65,4 +67,5 @@ app.include_router(reconciliation.router)
 app.include_router(exceptions.router)
 app.include_router(dashboard.router)
 app.include_router(documents.router)
-# Phase 6+: assistant, action-drafts.
+app.include_router(assistant.router)
+app.include_router(action_drafts.router)

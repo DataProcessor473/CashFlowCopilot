@@ -1,4 +1,4 @@
-﻿"""Service exports."""
+"""Service exports."""
 from app.services import (
     audit_service,
     calculation_service,
@@ -8,6 +8,8 @@ from app.services import (
     invoice_service,
     payment_service,
     reconciliation_service,
+    assistant_service,
+    action_draft_service,
 )
 
 __all__ = [
@@ -19,4 +21,6 @@ __all__ = [
     "invoice_service",
     "payment_service",
     "reconciliation_service",
+    "assistant_service",
+    "action_draft_service",
 ]
